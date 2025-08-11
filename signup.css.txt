@@ -1,0 +1,14 @@
+body {
+  background: linear-gradient(135deg, #38ef7d 0%, #11998e 100%);
+}
+
+.form-container h2 {
+  color: #fff;
+}
+
+.password-strength {
+  display: block;
+  margin: -0.5rem 0 1rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}

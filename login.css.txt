@@ -1,0 +1,7 @@
+body {
+  background: linear-gradient(135deg, #203a43 0%, #2c5364 100%);
+}
+
+.form-container h2 {
+  color: #00a8ff;
+}

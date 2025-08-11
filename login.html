@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Log In</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 2rem;
+      max-width: 400px;
+      margin: auto;
+      background: #eef;
+    }
+
+    input, button {
+      display: block;
+      width: 100%;
+      margin: 0.75rem 0;
+      padding: 0.75rem;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    #captcha-container {
+      margin: 1rem 0;
+    }
+    #captcha-text {
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .msg {
+      color: red;
+      min-height: 1.2em;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background-color 0.3s, transform 0.1s;
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus {
+      outline: 2px solid #005f5f;
+      outline-offset: 2px;
+    }
+
+    .btn-email {
+      background-color: #28a745;
+      color: #fff;
+    }
+    .btn-email:hover {
+      background-color: #1e7e34;
+    }
+
+    .btn-facebook {
+      background-color: #4267B2;
+      color: #fff;
+    }
+    .btn-facebook:hover {
+      background-color: #365899;
+    }
+
+    a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>Log In</h1>
+
+  <!-- Email login form -->
+  <form id="login-form" onsubmit="emailLogin(); return false;">
+    <input id="li-user" placeholder="Username" required>
+    <input id="li-pass" type="password" placeholder="Password" required>
+
+    <div id="captcha-container">
+      <label id="captcha-text">Captcha: – </label>
+      <input id="li-captcha" type="number" placeholder="Enter captcha" required>
+    </div>
+
+    <p id="li-msg" class="msg"></p>
+
+    <button type="submit" class="btn btn-email">
+      <span>✉️</span> Log In with Email
+    </button>
+
+    <p style="text-align: center;">
+      <a href="#" onclick="showResetForm()">Forgot Password?</a>
+    </p>
+  </form>
+
+  <!-- Facebook login button -->
+  <button type="button" class="btn btn-facebook" onclick="fbLogin()">
+    <span>📘</span> Continue with Facebook
+  </button>
+
+  <!-- Independent Submit Button -->
+  <button
+    id="independent-submit"
+    type="button"
+    class="btn btn-email"
+    style="margin-top: 1rem;"
+  >
+    Submit
+  </button>
+
+  <!-- Reset Password Form -->
+  <form id="reset-form" style="display: none;" onsubmit="resetPassword(); return false;">
+    <h2>Reset Password</h2>
+    <input id="rp-user" placeholder="Enter your username" required>
+    <input id="rp-newpass" type="password" placeholder="New password" required>
+    <p id="rp-msg" class="msg"></p>
+    <button type="submit" class="btn btn-email">
+      <span>🔐</span> Reset Password
+    </button>
+    <button type="button" class="btn" onclick="hideResetForm()" style="margin-top: 0.5rem;">
+      Cancel
+    </button>
+  </form>
+
+  <!-- Facebook SDK -->
+  <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous"
+    src="https://connect.facebook.net/en_US/sdk.js">
+  </script>
+
+  <script>
+    let captchaAnswer = 0;
+
+    function generateCaptcha() {
+      const a = Math.floor(Math.random() * 9) + 1;
+      const b = Math.floor(Math.random() * 9) + 1;
+      captchaAnswer = a + b;
+      document.getElementById('captcha-text')
+        .innerText = `Captcha: ${a} + ${b} = ?`;
+      document.getElementById('li-captcha').value = '';
+    }
+
+    window.fbAsyncInit = function() {
+      FB.init({
+        appId      : 'YOUR_APP_ID',
+        cookie     : true,
+        xfbml      : false,
+        version    : 'v12.0'
+      });
+    };
+    window.addEventListener('DOMContentLoaded', generateCaptcha);
+
+    function emailLogin() {
+      const u      = document.getElementById('li-user').value.trim(),
+            p      = document.getElementById('li-pass').value,
+            cap    = parseInt(document.getElementById('li-captcha').value, 10),
+            msg    = document.getElementById('li-msg'),
+            stored = JSON.parse(localStorage.getItem('ctUser') || '{}');
+
+      if (cap !== captchaAnswer) {
+        msg.textContent = 'Captcha incorrect';
+        generateCaptcha();
+        return;
+      }
+      if (stored.type !== 'email' || u !== stored.u || p !== stored.p) {
+        msg.textContent = 'Wrong username or password';
+        generateCaptcha();
+        return;
+      }
+      location.href = 'main.html';
+    }
+
+    function fbLogin() {
+      FB.getLoginStatus(resp => {
+        if (resp.status === 'connected') {
+          location.href = 'main.html';
+        } else {
+          FB.login(loginResp => {
+            if (loginResp.authResponse) {
+              location.href = 'main.html';
+            }
+          }, { scope: 'public_profile,email' });
+        }
+      });
+    }
+
+    document
+      .getElementById('independent-submit')
+      .addEventListener('click', emailLogin);
+
+    function showResetForm() {
+      document.getElementById('login-form').style.display = 'none';
+      document.getElementById('reset-form').style.display = 'block';
+    }
+
+    function hideResetForm() {
+      document.getElementById('reset-form').style.display = 'none';
+      document.getElementById('login-form').style.display = 'block';
+    }
+
+    function resetPassword() {
+      const user = document.getElementById('rp-user').value.trim(),
+            newPass = document.getElementById('rp-newpass').value,
+            msg = document.getElementById('rp-msg'),
+            stored = JSON.parse(localStorage.getItem('ctUser') || '{}');
+
+      if (stored.type !== 'email' || user !== stored.u) {
+        msg.textContent = 'Username not found';
+        return;
+      }
+
+      stored.p = newPass;
+      localStorage.setItem('ctUser', JSON.stringify(stored));
+      msg.style.color = 'green';
+      msg.textContent = 'Password reset successful!';
+
+      setTimeout(() => {
+        hideResetForm();
+        msg.textContent = '';
+      }, 2000);
+    }
+  </script>
+</body>
+</html>

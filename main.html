@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Main | CyberTech</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3, #2b86c5);
+      background-size: 600% 600%;
+      animation: gradientShift 20s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .content {
+      max-width: 600px;
+      padding: 2rem;
+      background: rgba(0,0,0,0.3);
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+
+    p {
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      margin: 0.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-gig {
+      background: #28a745;
+    }
+    .btn-trade {
+      background: #17a2b8;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .hero-img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-top: 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content">
+    <h1>Welcome to CyberTech Company</h1>
+
+    <p>
+      CyberTech Company hires online writers, web developers, editors, and graphic designers to
+      complete tasks and publish articles—with daily payouts. We also offer trading courses
+      to level up your financial skills.
+    </p>
+
+    <!-- Gig Application Button stays a <button> -->
+    <button type="button" class="btn btn-gig" onclick="location.href='gig.html'">
+      Apply for a Gig
+    </button>
+
+    <!-- Trading Courses now uses an <a> tag for guaranteed navigation -->
+    <a href="trading.html" class="btn btn-trade" role="button">
+      Apply for Trading Courses
+    </a>
+
+    <img
+      class="hero-img"
+      src="https://via.placeholder.com/500x300/ffffff/cccccc?text=CyberTech+Team"
+      alt="Team illustration"
+    >
+  </div>
+
+</body>
+</html>

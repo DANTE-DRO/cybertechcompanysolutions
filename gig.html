@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gig Application | CyberTech</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #2b86c5, #ff7eb3);
+      background-size: 600% 600%;
+      animation: gradientShift 20s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      color: white;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .form-box {
+      background: rgba(0,0,0,0.3);
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 0.5rem;
+      border-radius: 6px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    button {
+      margin-top: 1.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      background: #28a745;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:disabled {
+      background: #999;
+      cursor: default;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    }
+
+    .msg {
+      margin-top: 1rem;
+      min-height: 1.2em;
+      text-align: center;
+    }
+
+    .pay-instructions {
+      background: rgba(255,255,255,0.1);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .confirm-box {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .confirm-box input {
+      width: auto;
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      text-align: center;
+      color: #ffe;
+      background: rgba(0,0,0,0.2);
+      padding: 0.75rem;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-box">
+    <h1>Gig Application</h1>
+
+    <div class="pay-instructions">
+      <p><strong>Application Fee: Ksh 300</strong></p>
+      <p>Go to your M-Pesa STK and make payment using:</p>
+      <ul>
+        <li><strong>Business Number:</strong> 200999</li>
+        <li><strong>Account Number:</strong> 0163060045456</li>
+      </ul>
+      <p>After payment, confirm below and enter your verification code to proceed.</p>
+    </div>
+
+    <div class="confirm-box">
+      <input type="checkbox" id="payment-confirm">
+      <label for="payment-confirm">I have paid the application fee</label>
+    </div>
+
+    <form id="gig-form" onsubmit="return submitGig();">
+      <label for="name">Full Name</label>
+      <input id="name" name="name" required>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required>
+
+      <label for="whatsapp">WhatsApp Number</label>
+      <input id="whatsapp" name="whatsapp" type="tel" placeholder="e.g. 07XXXXXXXX" required>
+
+      <label for="code">Payment Verification Code</label>
+      <input id="code" name="code" placeholder="Enter M-Pesa code" required>
+
+      <label for="skill">Select Skill</label>
+      <select id="skill" name="skill" required>
+        <option value="">-- Choose --</option>
+        <option>Web Development</option>
+        <option>Writing</option>
+        <option>Editing</option>
+        <option>Graphic Design</option>
+      </select>
+
+      <label for="pitch">Why should we hire you?</label>
+      <textarea id="pitch" name="pitch" rows="4" required></textarea>
+
+      <button type="submit" id="submit-btn">Submit Application</button>
+      <p class="msg" id="gig-msg"></p>
+    </form>
+
+    <div class="footer-note">
+      When you pay your fee and submit, we will send you a gig to your WhatsApp to perform and be paid Ksh 250 daily.
+    </div>
+  </div>
+
+
+  <script>
+    async function submitGig() {
+      const paid = document.getElementById('payment-confirm').checked;
+      const msg       = document.getElementById('gig-msg');
+      const submitBtn = document.getElementById('submit-btn');
+      const form      = document.getElementById('gig-form');
+
+      if (!paid) {
+        msg.style.color = 'yellow';
+        msg.textContent = 'Please pay the fee before submitting.';
+        return false;
+      }
+
+      const payload = {
+        name:     form.name.value.trim(),
+        email:    form.email.value.trim(),
+        whatsapp: form.whatsapp.value.trim(),
+        code:     form.code.value.trim(),
+        skill:    form.skill.value,
+        pitch:    form.pitch.value.trim()
+      };
+
+      if (Object.values(payload).some(v => !v)) {
+        msg.style.color = 'yellow';
+        msg.textContent = 'Please fill out all fields.';
+        return false;
+      }
+
+      submitBtn.disabled = true;
+      msg.style.color   = 'white';
+      msg.textContent   = '⏳ Sending your application…';
+
+      try {
+        const res  = await fetch('https://script.google.com/macros/s/AKfycbzTAKgDTMXS4iWIv0_G4028aYY4AMOWllW7rzUYDRDIS_nimlWTgJcmF3JxNk8H8lDE/exec', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          msg.style.color = 'lightgreen';
+          msg.textContent = '✅ Application saved!';
+          form.reset();
+          document.getElementById('payment-confirm').checked = false;
+        } else {
+          msg.style.color = 'red';
+          msg.textContent = '❌ Submission failed. Try again.';
+        }
+      } catch (err) {
+        console.error(err);
+        msg.style.color = 'red';
+        msg.textContent = '❌ Network error. Check your connection.';
+      } finally {
+        submitBtn.disabled = false;
+      }
+
+      return false;
+    }
+  </script>
+
+</body>
+</html>

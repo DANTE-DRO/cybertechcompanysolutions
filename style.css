@@ -1,0 +1,128 @@
+/* style.css */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #1a1a2e;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+.wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.form-container {
+  background-color: #16213e;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 320px;
+  box-shadow: 0 0 15px rgba(233, 69, 96, 0.3);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #e94560;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #fff;
+}
+
+input {
+  width: 100%;
+  padding: 0.6rem;
+  background-color: #1f4068;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+}
+
+input::placeholder {
+  color: #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 0.7rem;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+/* Signup Button */
+.signup-btn {
+  background-color: #00b894;
+}
+
+.signup-btn:hover {
+  background-color: #009e80;
+}
+
+/* Login Button */
+.login-btn {
+  background-color: #0984e3;
+}
+
+.login-btn:hover {
+  background-color: #076bbd;
+}
+
+.text-link {
+  display: block;
+  text-align: center;
+  margin-top: 1rem;
+  color: #e94560;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+#errorMessage {
+  color: #ff6b6b;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.button-group {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #00bcd4;
+  color: white;
+  text-decoration: none;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover,
+.btn:focus {
+  background-color: #0097a7;
+  transform: scale(1.05);
+  outline: none;
+}

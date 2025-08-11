@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trading Courses | CyberTech</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #17a2b8, #138496);
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(0,0,0,0.3);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      max-width: 800px;
+      width: 90%;
+    }
+
+    h1 {
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+
+    p {
+      margin: 1.5rem 0;
+      line-height: 1.5;
+    }
+
+    .graphs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .graph {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 0.5rem;
+      width: 260px;
+      height: 180px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .graph canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    a.btn-back {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.75rem 1.5rem;
+      background: #28a745;
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: background 0.2s ease;
+    }
+    a.btn-back:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Trading Courses</h1>
+
+    <div class="graphs">
+      <div class="graph">
+        <canvas id="chart1"></canvas>
+      </div>
+      <div class="graph">
+        <canvas id="chart2"></canvas>
+      </div>
+      <div class="graph">
+        <canvas id="chart3"></canvas>
+      </div>
+    </div>
+
+    <p>Our trading services are not yet available but will be available soon. Stay tuned!</p>
+    <a href="index.html" class="btn-back">Back to Home</a>
+  </div>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Utility: generate timestamp labels (HH:MM:SS)
+    function nowLabel() {
+      const d = new Date();
+      return d.toTimeString().split(' ')[0];
+    }
+
+    // Simulate live forex rate changes around a base value
+    function randomWalk(last, volatility = 0.2) {
+      const change = (Math.random() - 0.5) * volatility;
+      return Math.max(0, +(last + change).toFixed(4));
+    }
+
+    // Initialize a line chart on a given canvas
+    function createLiveChart(ctx, label, baseVal, borderColor, bgColor) {
+      const data = {
+        labels: [ nowLabel() ],
+        datasets: [{
+          label,
+          data: [ baseVal ],
+          borderColor,
+          backgroundColor: bgColor,
+          fill: true,
+          tension: 0.3,
+          pointRadius: 2
+        }]
+      };
+
+      const cfg = {
+        type: 'line',
+        data,
+        options: {
+          animation: { duration: 0 },
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { display: false },
+            y: { beginAtZero: false }
+          }
+        }
+      };
+
+      const chart = new Chart(ctx, cfg);
+
+      // Every 5s, push a new data point and drop old ones
+      setInterval(() => {
+        const last = chart.data.datasets[0].data.slice(-1)[0];
+        chart.data.labels.push(nowLabel());
+        chart.data.datasets[0].data.push(randomWalk(last));
+        if (chart.data.labels.length > 20) {
+          chart.data.labels.shift();
+          chart.data.datasets[0].data.shift();
+        }
+        chart.update();
+      }, 5000);
+
+      return chart;
+    }
+
+    // Create three forex charts
+    window.addEventListener('DOMContentLoaded', () => {
+      createLiveChart(
+        document.getElementById('chart1').getContext('2d'),
+        'EUR / USD',
+        1.0900,
+        '#e74c3c',
+        'rgba(231, 76, 60, 0.2)'
+      );
+      createLiveChart(
+        document.getElementById('chart2').getContext('2d'),
+        'GBP / USD',
+        1.2600,
+        '#27ae60',
+        'rgba(39, 174, 96, 0.2)'
+      );
+      createLiveChart(
+        document.getElementById('chart3').getContext('2d'),
+        'USD / JPY',
+        134.50,
+        '#2980b9',
+        'rgba(41, 128, 185, 0.2)'
+      );
+    });
+  </script>
+
+</body>
+</html>
